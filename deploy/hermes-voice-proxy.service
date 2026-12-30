@@ -1,0 +1,21 @@
+[Unit]
+Description=Voice proxy between Home Assistant and Hermes Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/hermes-voice-proxy.env
+ExecStart=/usr/bin/python3 -I /usr/local/lib/hermes-voice-proxy/hermes_voice_proxy.py
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
