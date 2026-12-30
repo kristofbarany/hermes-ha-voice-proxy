@@ -111,3 +111,7 @@ network access are needed.
 
 - Announcing on a satellite is only tested against a fake Home Assistant, not on real hardware.
 - Acknowledgements exist in English and Hungarian only.
+
+## License
+
+[MIT](LICENSE)
